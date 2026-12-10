@@ -1,0 +1,31 @@
+# Normalize text files
+* text=auto
+
+# Unity asset serialization
+*.cs text diff=csharp
+*.shader text
+*.cginc text
+*.hlsl text
+*.compute text
+*.json text
+*.asmdef text
+*.asmref text
+*.meta text
+*.unity text
+*.prefab text
+*.asset text
+*.mat text
+*.anim text
+*.controller text
+*.physicMaterial text
+*.physicsMaterial2D text
+*.renderTexture text
+*.spriteatlas text
+*.lighting text
+*.guiskin text
+*.flare text
+*.fontsettings text
+*.giparams text
+*.playable text
+*.mask text
+*.overrideController text
