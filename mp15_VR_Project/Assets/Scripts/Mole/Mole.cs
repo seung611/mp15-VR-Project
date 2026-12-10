@@ -197,7 +197,10 @@ public class Mole : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(_testInterval);
-            if (_state == EState.Hidden)
+
+            // 게임 플레이 중에는 스포너만 두더지를 올림
+            bool isGamePlaying = GameManager.Instance != null && GameManager.Instance.IsPlaying;
+            if (_state == EState.Hidden && !isGamePlaying)
             {
                 PopUp(_isBomb, _defaultUpTime);
             }
