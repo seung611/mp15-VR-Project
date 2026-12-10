@@ -18,9 +18,7 @@ Assets
 │   ├── Hammer                  // 망치 타격 피드백 (진동·소리)
 │   ├── UI                      // HUD, 점수 팝업
 │   └── Editor                  // 에디터 도구 (씬 생성 등)
-├── Prefabs
-│   ├── Mole                    // PFB_Hole
-│   ├── Hammer                  // PFB_Hammer
+├── Prefabs                     // PFB_Hole, PFB_Hammer처럼 게임 프리팹은 바로 아래에
 │   ├── Effects                 // 타격 파티클, "+1" 글자
 │   └── UI
 ├── Materials
