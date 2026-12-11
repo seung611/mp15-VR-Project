@@ -35,6 +35,7 @@ Assets
 
 - 이미지, 사운드, 폰트처럼 **Unity 밖에서 만들어 들여오는 리소스 파일**은 직접 만들었든 외부에서 받았든 전부 `Imports`에 둠
 - `Imports` 밖에는 Unity 안에서 만들어 조립한 것(프리팹, 씬, 애니메이션, 머티리얼, 데이터)만 둠. 이펙트도 프리팹으로 만들어 `Prefabs/Effects`에 둠
+- `Imports`는 GitHub에 올리지 않음(.gitignore). 다른 PC에서 쓰려면 `.meta`까지 폴더째 구글 드라이브에 백업했다가 그대로 붙여 넣기
 - `Imports` 안에서 직접 만든 리소스는 종류 폴더 아래 용도별 폴더에 이름 규칙대로 둠
 - 외부 리소스는 종류 폴더 아래에 에셋 이름으로 폴더를 하나 더 만들고 원래 이름 그대로 둠 (예: `Imports/Audio/SFX/CasualSFXPack/`, `Imports/Fonts/Pretendard/`)
 - 한 외부 패키지에 이미지, 사운드, 프리팹이 섞여 있으면 나누지 않고 `Imports/Packs/<패키지 이름>/`에 통째로 둠
