@@ -143,13 +143,13 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3735292679298350276}
-  - {fileID: 2236386008328298224}
+  - {fileID: 8138207159210243577}
   - {fileID: 34613240460014117}
   - {fileID: 320359753778038476}
   - {fileID: 4282315878365973002}
-  - {fileID: 9071941156346358662}
+  - {fileID: 3540845330811052680}
   - {fileID: 5929668808771361670}
-  - {fileID: 8138207159210243577}
+  - {fileID: 2963487468606934549}
   - {fileID: 5808684606931224739}
   - {fileID: 7344520881038742831}
   m_Father: {fileID: 0}
@@ -166,15 +166,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ea7ee43bdefe5742810cb940145119a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoleSpawner
-  _gameManager: {fileID: 0}
   _moles:
-  - {fileID: 418844835091989411}
+  - {fileID: 7649799761815529642}
   - {fileID: 1919602846282641270}
   - {fileID: 2209879210072218527}
   - {fileID: 2428816285310736217}
-  - {fileID: 9071941156346358663}
+  - {fileID: 3169030006822305755}
   - {fileID: 5229627273524692693}
-  - {fileID: 7649799761815529642}
+  - {fileID: 3745121560697426758}
   - {fileID: 5351863839989159408}
   - {fileID: 9166459963217102972}
   _secondPhaseStartTime: 20
@@ -422,9 +421,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9055042242147120652}
     m_Modifications:
+    - target: {fileID: 4022415740066658696, guid: 64b37c23106812249925d519d18c4455, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5252583243100216088, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_Name
-      value: Hole_7
+      value: Hole_1
       objectReference: {fileID: 0}
     - target: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_LocalPosition.x
@@ -436,7 +439,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.3
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_LocalRotation.w
@@ -633,7 +636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c1d6e3c51296343a83dd8476b1fb15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mole
---- !u!1001 &6038380704996087805
+--- !u!1001 &7342541249455441688
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -643,7 +646,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5252583243100216088, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_Name
-      value: Hole_1
+      value: Hole_7
       objectReference: {fileID: 0}
     - target: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_LocalPosition.x
@@ -655,7 +658,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.3
+      value: -0.3
       objectReference: {fileID: 0}
     - target: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
       propertyPath: m_LocalRotation.w
@@ -690,10 +693,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64b37c23106812249925d519d18c4455, type: 3}
---- !u!114 &418844835091989411 stripped
+--- !u!4 &2963487468606934549 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
+  m_PrefabInstance: {fileID: 7342541249455441688}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3745121560697426758 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6205021761545114718, guid: 64b37c23106812249925d519d18c4455, type: 3}
-  m_PrefabInstance: {fileID: 6038380704996087805}
+  m_PrefabInstance: {fileID: 7342541249455441688}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -701,11 +709,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c1d6e3c51296343a83dd8476b1fb15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mole
---- !u!4 &2236386008328298224 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
-  m_PrefabInstance: {fileID: 6038380704996087805}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8622222720116343559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -836,12 +839,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64b37c23106812249925d519d18c4455, type: 3}
---- !u!4 &9071941156346358662 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
-  m_PrefabInstance: {fileID: 9071941156346358661}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &9071941156346358663 stripped
+--- !u!114 &3169030006822305755 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6205021761545114718, guid: 64b37c23106812249925d519d18c4455, type: 3}
   m_PrefabInstance: {fileID: 9071941156346358661}
@@ -852,3 +850,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c1d6e3c51296343a83dd8476b1fb15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mole
+--- !u!4 &3540845330811052680 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
+  m_PrefabInstance: {fileID: 9071941156346358661}
+  m_PrefabAsset: {fileID: 0}
