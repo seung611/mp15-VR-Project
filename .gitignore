@@ -139,3 +139,7 @@ crashlytics-build.properties
 
 # Rider
 .idea/
+
+# 외부 에셋(Imports)은 GitHub에 올리지 않음. .meta까지 구글 드라이브에 백업
+/mp15_VR_Project/Assets/Imports/
+/mp15_VR_Project/Assets/Imports.meta

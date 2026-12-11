@@ -178,17 +178,4 @@ public class GameManager : MonoBehaviour
         Debug.Log($"GameManager : 상태 {nextState}");
         OnStateChanged?.Invoke(nextState);
     }
-
-    // TODO(seung611): 두더지가 생기면 아래 테스트 메뉴 삭제
-    [ContextMenu("테스트/두더지 맞춤")]
-    private void TestHitMole()
-    {
-        RegisterHit(false);
-    }
-
-    [ContextMenu("테스트/폭탄 맞춤")]
-    private void TestHitBomb()
-    {
-        RegisterHit(true);
-    }
 }
