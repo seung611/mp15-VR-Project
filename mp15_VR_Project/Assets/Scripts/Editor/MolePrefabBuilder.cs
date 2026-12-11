@@ -1,0 +1,266 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+
+/// <summary>
+/// Smack'em Mole·Amusement Mallet 모델로 두더지·망치 프리팹을 만든다. 망치는 그립으로 집는다.
+/// 씬은 만들거나 건드리지 않는다. 씬 배치는 사용자가 직접 한다.
+/// 메뉴: Tools > Whack > Build Mole Hit Prefabs
+/// </summary>
+public static class MolePrefabBuilder
+{
+    private const string MODEL_FOLDER = "Assets/Imports/Packs/SmackemMole";
+    private const string MOLE_MODEL_PATH = MODEL_FOLDER + "/SmackemMole_Mole.fbx";
+    private const string MOUND_MODEL_PATH = MODEL_FOLDER + "/SmackemMole_Mound.fbx";
+    private const string HAMMER_MODEL_PATH = "Assets/Imports/Packs/Amusement_Mallet/FBX/Amusement_Mallet.fbx";
+    private const string PREFAB_FOLDER = "Assets/Prefabs";
+    private const string MOLE_PREFAB_PATH = PREFAB_FOLDER + "/PFB_Mole.prefab";
+    private const string HAMMER_PREFAB_PATH = PREFAB_FOLDER + "/PFB_Hammer.prefab";
+
+    private const float MOLE_HEIGHT = 0.18f;        // 두더지 키(m)
+    private const float HAMMER_LENGTH = 0.45f;      // 망치 길이(m)
+    private const float HAMMER_GRIP_OFFSET = 0.06f; // 손잡이 끝에서 이만큼 위를 쥠
+    private const float HEAD_RATIO = 0.34f;         // 망치 전체 길이 중 머리가 차지하는 비율 (모델에서 잰 값)
+    private const float HEAD_COLLIDER_SCALE = 1.2f; // 빠른 스윙도 잡히게 머리보다 조금 크게
+    private const float MOLE_MODEL_YAW = 180f;      // 모델 정면이 플레이어(-Z) 쪽을 보게 돌림
+
+    [MenuItem("Tools/Whack/Build Mole Hit Prefabs")]
+    public static void Build()
+    {
+        GameObject moleModel = AssetDatabase.LoadAssetAtPath<GameObject>(MOLE_MODEL_PATH);
+        GameObject moundModel = AssetDatabase.LoadAssetAtPath<GameObject>(MOUND_MODEL_PATH);
+        GameObject hammerModel = AssetDatabase.LoadAssetAtPath<GameObject>(HAMMER_MODEL_PATH);
+        if (moleModel == null || moundModel == null || hammerModel == null)
+        {
+            Debug.LogError("MolePrefabBuilder : 두더지·망치 FBX가 없습니다. Imports/Packs를 확인해 주세요");
+            return;
+        }
+
+        EnsureTag(Mole.HAMMER_TAG);
+        EnsureFolder(PREFAB_FOLDER);
+
+        BuildMolePrefab(moleModel, moundModel);
+        BuildHammerPrefab(hammerModel);
+
+        Debug.Log("MolePrefabBuilder : 프리팹 2개를 만들었습니다. 씬에 둔 프리팹은 자동으로 갱신됩니다");
+    }
+
+    private static void BuildMolePrefab(GameObject moleModel, GameObject moundModel)
+    {
+        // 임시 오브젝트는 열린 씬에 생기므로, 중간에 오류가 나도 반드시 지움
+        GameObject root = new GameObject("PFB_Mole");
+        try
+        {
+            GameObject mound = (GameObject)PrefabUtility.InstantiatePrefab(moundModel, root.transform);
+            mound.name = "Mound";
+
+            // Body가 위아래로 움직이고, 모델은 그 자식이라 같이 움직임
+            GameObject body = new GameObject("Body");
+            body.transform.SetParent(root.transform, false);
+
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(moleModel, body.transform);
+            model.name = "Model";
+            model.transform.localRotation = Quaternion.Euler(0f, MOLE_MODEL_YAW, 0f);
+
+            // 원본 크기가 커서(키 약 3m) 정해 둔 키에 맞게 줄임. 흙더미도 같은 비율
+            float scale = MOLE_HEIGHT / GetBounds(model).size.y;
+            // FBX 루트에 원래 붙어 있는 크기(예: 100배)를 지우지 않게 곱해서 줄임
+            model.transform.localScale *= scale;
+            mound.transform.localScale *= scale;
+
+            Bounds moleBounds = GetBounds(model);
+            CapsuleCollider capsule = body.AddComponent<CapsuleCollider>();
+            capsule.center = body.transform.InverseTransformPoint(moleBounds.center);
+            capsule.height = moleBounds.size.y;
+            capsule.radius = Mathf.Max(moleBounds.size.x, moleBounds.size.z) * 0.5f;
+
+            Rigidbody rigidbody = body.AddComponent<Rigidbody>();
+            rigidbody.isKinematic = true;
+            rigidbody.useGravity = false;
+
+            Mole mole = body.AddComponent<Mole>();
+            SerializedObject serializedMole = new SerializedObject(mole);
+            // 두더지 꼭대기가 흙더미 아래로 완전히 숨을 만큼 내려감
+            serializedMole.FindProperty("_riseHeight").floatValue = moleBounds.max.y + 0.01f;
+            serializedMole.FindProperty("_isTestLoopEnabled").boolValue = true;
+            serializedMole.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, MOLE_PREFAB_PATH);
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    private static void BuildHammerPrefab(GameObject hammerModel)
+    {
+        // 임시 오브젝트는 열린 씬에 생기므로, 중간에 오류가 나도 반드시 지움
+        GameObject root = new GameObject("PFB_Hammer");
+        try
+        {
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(hammerModel, root.transform);
+            model.name = "Model";
+
+            // 모델 원점이 손잡이 끝이라 가장 긴 축의 반대쪽 끝이 머리. 그 방향이 루트 앞(+Z)을 보게 돌림
+            // FBX 루트에 원래 붙어 있는 회전(예: -90도)을 지우지 않게 곱해서 돌림
+            Bounds modelBounds = GetBounds(model);
+            Vector3 headDirection = GetLongestAxis(modelBounds);
+            float scale = HAMMER_LENGTH / GetLongestSide(modelBounds);
+            Quaternion headToForward = Quaternion.FromToRotation(headDirection, Vector3.forward);
+            model.transform.localRotation = headToForward * model.transform.localRotation;
+
+            // 머리 통이 위아래(Y)로 서야 내려칠 때 통의 둥근 면으로 맞음. 옆(X)으로 누워 있으면 Z축으로 90도 돌림
+            Bounds rotatedBounds = GetBounds(model);
+            if (rotatedBounds.size.x > rotatedBounds.size.y)
+            {
+                model.transform.localRotation = Quaternion.Euler(0f, 0f, 90f) * model.transform.localRotation;
+            }
+
+            // 루트 원점 = 쥐는 위치. 손잡이 끝은 그보다 HAMMER_GRIP_OFFSET만큼 뒤
+            // FBX 루트에 원래 붙어 있는 크기(예: 100배)를 지우지 않게 곱해서 줄임
+            model.transform.localScale *= scale;
+            model.transform.localPosition = new Vector3(0f, 0f, -HAMMER_GRIP_OFFSET);
+
+            Bounds hammerBounds = GetBounds(model);
+            float headLength = hammerBounds.size.z * HEAD_RATIO;
+            Vector3 headCenter = new Vector3(hammerBounds.center.x, hammerBounds.center.y,
+                hammerBounds.max.z - headLength * 0.5f);
+            Vector3 headSize = new Vector3(hammerBounds.size.x, hammerBounds.size.y, headLength);
+
+            // 타격 판정: 망치 머리에만 트리거를 둠. 손잡이로 친 건 점수 X
+            GameObject head = new GameObject("Head");
+            head.transform.SetParent(root.transform, false);
+            head.tag = Mole.HAMMER_TAG;
+            BoxCollider headTrigger = head.AddComponent<BoxCollider>();
+            headTrigger.isTrigger = true;
+            headTrigger.center = headCenter;
+            headTrigger.size = headSize * HEAD_COLLIDER_SCALE;
+
+            // 받침대 위에 놓이고 손으로 집을 수 있게 하는 실제 몸체 콜라이더 (머리, 손잡이)
+            BoxCollider headSolid = root.AddComponent<BoxCollider>();
+            headSolid.center = headCenter;
+            headSolid.size = headSize;
+
+            CapsuleCollider handle = root.AddComponent<CapsuleCollider>();
+            handle.direction = 2;   // Z축 방향
+            handle.radius = HAMMER_LENGTH * 0.04f;
+            handle.height = hammerBounds.size.z - headLength;
+            handle.center = new Vector3(0f, 0f, hammerBounds.min.z + handle.height * 0.5f);
+
+            // 잡았을 때 손이 루트 원점(손잡이 아래쪽)을 쥐고 망치 머리가 앞을 보게 함
+            GameObject grip = new GameObject("GripPoint");
+            grip.transform.SetParent(root.transform, false);
+
+            Rigidbody rigidbody = root.AddComponent<Rigidbody>();
+            rigidbody.mass = 0.5f;
+            rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+
+            // Kinematic: 잡은 동안 손을 그대로 따라가면서도 물리 단계에서 움직여 타격 트리거가 잘 잡힘
+            XRGrabInteractable grab = root.AddComponent<XRGrabInteractable>();
+            grab.movementType = XRBaseInteractable.MovementType.Kinematic;
+            grab.attachTransform = grip.transform;
+            grab.throwOnDetach = true;
+
+            PrefabUtility.SaveAsPrefabAsset(root, HAMMER_PREFAB_PATH);
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    // 메시와 스킨 메시의 원래 크기를 월드 좌표 상자로 모음 (Renderer.bounds는 에디터에서 늦게 갱신될 수 있음)
+    private static Bounds GetBounds(GameObject root)
+    {
+        bool hasBounds = false;
+        Bounds result = new Bounds(root.transform.position, Vector3.zero);
+
+        foreach (MeshFilter meshFilter in root.GetComponentsInChildren<MeshFilter>())
+        {
+            if (meshFilter.sharedMesh == null)
+            {
+                continue;
+            }
+            Encapsulate(ref result, ref hasBounds, meshFilter.transform, meshFilter.sharedMesh.bounds);
+        }
+        foreach (SkinnedMeshRenderer skinned in root.GetComponentsInChildren<SkinnedMeshRenderer>())
+        {
+            if (skinned.sharedMesh == null)
+            {
+                continue;
+            }
+            Encapsulate(ref result, ref hasBounds, skinned.transform, skinned.sharedMesh.bounds);
+        }
+        return result;
+    }
+
+    private static void Encapsulate(ref Bounds result, ref bool hasBounds, Transform owner, Bounds localBounds)
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = new Vector3(
+                (i & 1) == 0 ? localBounds.min.x : localBounds.max.x,
+                (i & 2) == 0 ? localBounds.min.y : localBounds.max.y,
+                (i & 4) == 0 ? localBounds.min.z : localBounds.max.z);
+            Vector3 worldCorner = owner.TransformPoint(corner);
+            if (!hasBounds)
+            {
+                result = new Bounds(worldCorner, Vector3.zero);
+                hasBounds = true;
+            }
+            else
+            {
+                result.Encapsulate(worldCorner);
+            }
+        }
+    }
+
+    private static float GetLongestSide(Bounds bounds)
+    {
+        return Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+    }
+
+    // 원점에서 상자 중심 쪽으로, 가장 긴 축 방향
+    private static Vector3 GetLongestAxis(Bounds bounds)
+    {
+        Vector3 size = bounds.size;
+        if (size.x >= size.y && size.x >= size.z)
+        {
+            return bounds.center.x >= 0f ? Vector3.right : Vector3.left;
+        }
+        if (size.y >= size.z)
+        {
+            return bounds.center.y >= 0f ? Vector3.up : Vector3.down;
+        }
+        return bounds.center.z >= 0f ? Vector3.forward : Vector3.back;
+    }
+
+    private static void EnsureFolder(string path)
+    {
+        if (AssetDatabase.IsValidFolder(path))
+        {
+            return;
+        }
+        string parent = System.IO.Path.GetDirectoryName(path).Replace('\\', '/');
+        EnsureFolder(parent);
+        AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(path));
+    }
+
+    private static void EnsureTag(string tag)
+    {
+        Object tagManagerAsset = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0];
+        SerializedObject tagManager = new SerializedObject(tagManagerAsset);
+        SerializedProperty tags = tagManager.FindProperty("tags");
+        for (int i = 0; i < tags.arraySize; i++)
+        {
+            if (tags.GetArrayElementAtIndex(i).stringValue == tag)
+            {
+                return;
+            }
+        }
+        tags.InsertArrayElementAtIndex(tags.arraySize);
+        tags.GetArrayElementAtIndex(tags.arraySize - 1).stringValue = tag;
+        tagManager.ApplyModifiedPropertiesWithoutUndo();
+    }
+}
