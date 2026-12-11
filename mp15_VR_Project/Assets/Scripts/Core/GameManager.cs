@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// 게임 상태, 60초 타이머, 점수, 피버, 최고 점수를 관리한다. 씬에 하나만 둔다.
 /// </summary>
-public class GameManager : MonoBehaviour
+public class GameManager : Singleton<GameManager>
 {
     private const string BEST_SCORE_KEY = "BestScore";
 
@@ -20,8 +20,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int _feverMultiplier = 2;      // 피버 때 두더지 점수 배수 (폭탄 감점엔 적용 안 함)
 
     private EGameState _state = EGameState.Ready;
-
-    public static GameManager Instance { get; private set; }
 
     public EGameState State => _state;
     public bool IsPlaying => _state == EGameState.Playing;
@@ -42,14 +40,11 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         // 씬에 둘 이상 있으면 먼저 만들어진 것만 남김
-        if (Instance != null && Instance != this)
+        if (!SetSingleton())
         {
-            Debug.LogWarning("GameManager : 씬에 GameManager가 둘 이상이라 하나를 지웁니다");
-            Destroy(gameObject);
             return;
         }
 
-        Instance = this;
         BestScore = PlayerPrefs.GetInt(BEST_SCORE_KEY, 0);
         TimeLeft = _gameDuration;
     }
@@ -79,14 +74,6 @@ public class GameManager : MonoBehaviour
         {
             TimeLeft = 0f;
             EndGame();
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this)
-        {
-            Instance = null;
         }
     }
 
