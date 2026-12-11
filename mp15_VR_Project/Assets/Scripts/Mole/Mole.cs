@@ -11,6 +11,10 @@ public class Mole : MonoBehaviour
 {
     public const string HAMMER_TAG = "Hammer";
 
+    [Header("모델")]
+    [SerializeField] private GameObject _moleModel;
+    [SerializeField] private GameObject _bombModel;
+
     [Header("움직임")]
     [SerializeField] private float _riseHeight = 0.2f;      // 숨었을 때 얼마나 아래로 내려가 있는지(m)
     [SerializeField] private float _riseTime = 0.15f;
@@ -81,6 +85,7 @@ public class Mole : MonoBehaviour
         }
 
         _isBomb = isBomb;
+        ApplyModel();
         StartMove(ShowRoutine(upTime));
     }
 
@@ -110,6 +115,19 @@ public class Mole : MonoBehaviour
 
         transform.localScale = new Vector3(_baseScale.x, _baseScale.y * _hitSquash, _baseScale.z);
         StartMove(SinkRoutine(_hitSinkTime));
+    }
+
+    // 두더지와 폭탄은 같은 Body에 붙은 모델만 바꿔 끼움. 움직임·판정은 같이 씀
+    private void ApplyModel()
+    {
+        if (_moleModel == null || _bombModel == null)
+        {
+            Debug.LogWarning($"Mole : 두더지·폭탄 모델이 연결되지 않음 {name}");
+            return;
+        }
+
+        _moleModel.SetActive(!_isBomb);
+        _bombModel.SetActive(_isBomb);
     }
 
     private void StartMove(IEnumerator routine)

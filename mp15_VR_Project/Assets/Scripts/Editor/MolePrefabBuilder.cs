@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
-/// Smack'em Mole·Amusement Mallet 모델로 두더지·망치 프리팹과, 두더지 9마리를 놓은 판 프리팹을 만든다.
-/// 망치는 그립으로 집는다.
+/// Smack'em Mole·Amusement Mallet·Bomb Ball 모델로 두더지·망치 프리팹과, 두더지 9마리를 놓은 판 프리팹을 만든다.
+/// 두더지 프리팹에는 폭탄 모델도 같이 넣고, Mole이 Show에서 둘 중 하나만 켠다. 망치는 그립으로 집는다.
 /// 씬은 만들거나 건드리지 않는다. 씬 배치는 사용자가 직접 한다.
 /// 메뉴: Tools > Whack > Build Mole Hit Prefabs
 /// </summary>
@@ -14,12 +14,14 @@ public static class MolePrefabBuilder
     private const string MOLE_MODEL_PATH = MODEL_FOLDER + "/SmackemMole_Mole.fbx";
     private const string MOUND_MODEL_PATH = MODEL_FOLDER + "/SmackemMole_Mound.fbx";
     private const string HAMMER_MODEL_PATH = "Assets/Imports/Packs/Amusement_Mallet/FBX/Amusement_Mallet.fbx";
+    private const string BOMB_MODEL_PATH = "Assets/Imports/Packs/Ball Pack/Models/Bomb Ball/BombBall.fbx";
     private const string PREFAB_FOLDER = "Assets/Prefabs";
     private const string MOLE_PREFAB_PATH = PREFAB_FOLDER + "/PFB_Mole.prefab";
     private const string HAMMER_PREFAB_PATH = PREFAB_FOLDER + "/PFB_Hammer.prefab";
     private const string BOARD_PREFAB_PATH = PREFAB_FOLDER + "/PFB_MoleBoard.prefab";
 
     private const float MOLE_HEIGHT = 0.18f;        // 두더지 키(m)
+    private const float BOMB_DIAMETER = 0.14f;      // 폭탄 공 지름(m). 두더지 콜라이더 안에 들어가게 조금 작게
     private const float HAMMER_LENGTH = 0.45f;      // 망치 길이(m)
     private const float HAMMER_GRIP_OFFSET = 0.06f; // 손잡이 끝에서 이만큼 위를 쥠
     private const float HEAD_RATIO = 0.34f;         // 망치 전체 길이 중 머리가 차지하는 비율 (모델에서 잰 값)
@@ -36,16 +38,17 @@ public static class MolePrefabBuilder
         GameObject moleModel = AssetDatabase.LoadAssetAtPath<GameObject>(MOLE_MODEL_PATH);
         GameObject moundModel = AssetDatabase.LoadAssetAtPath<GameObject>(MOUND_MODEL_PATH);
         GameObject hammerModel = AssetDatabase.LoadAssetAtPath<GameObject>(HAMMER_MODEL_PATH);
-        if (moleModel == null || moundModel == null || hammerModel == null)
+        GameObject bombModel = AssetDatabase.LoadAssetAtPath<GameObject>(BOMB_MODEL_PATH);
+        if (moleModel == null || moundModel == null || hammerModel == null || bombModel == null)
         {
-            Debug.LogError("MolePrefabBuilder : 두더지·망치 FBX가 없습니다. Imports/Packs를 확인해 주세요");
+            Debug.LogError("MolePrefabBuilder : 두더지·망치·폭탄 FBX가 없습니다. Imports/Packs를 확인해 주세요");
             return;
         }
 
         EnsureTag(Mole.HAMMER_TAG);
         EnsureFolder(PREFAB_FOLDER);
 
-        BuildMolePrefab(moleModel, moundModel);
+        BuildMolePrefab(moleModel, moundModel, bombModel);
         BuildHammerPrefab(hammerModel);
         // 판은 방금 저장한 PFB_Mole을 구멍마다 넣으므로 두더지 프리팹 다음에 만듦
         BuildBoardPrefab();
@@ -53,7 +56,7 @@ public static class MolePrefabBuilder
         Debug.Log("MolePrefabBuilder : 프리팹 3개를 만들었습니다. 씬에 둔 프리팹은 자동으로 갱신됩니다");
     }
 
-    private static void BuildMolePrefab(GameObject moleModel, GameObject moundModel)
+    private static void BuildMolePrefab(GameObject moleModel, GameObject moundModel, GameObject bombModel)
     {
         // 임시 오브젝트는 열린 씬에 생기므로, 중간에 오류가 나도 반드시 지움
         GameObject root = new GameObject("PFB_Mole");
@@ -86,11 +89,20 @@ public static class MolePrefabBuilder
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
 
+            GameObject bomb = BuildBombModel(bombModel, body.transform, moleBounds);
+            Bounds bombBounds = GetBounds(bomb);
+
             Mole mole = body.AddComponent<Mole>();
             SerializedObject serializedMole = new SerializedObject(mole);
-            // 두더지 꼭대기가 흙더미 아래로 완전히 숨을 만큼 내려감
-            serializedMole.FindProperty("_riseHeight").floatValue = moleBounds.max.y + 0.01f;
+            // 두더지와 폭탄(심지 포함) 중 더 높은 꼭대기가 흙더미 아래로 완전히 숨을 만큼 내려감
+            float topHeight = Mathf.Max(moleBounds.max.y, bombBounds.max.y);
+            serializedMole.FindProperty("_riseHeight").floatValue = topHeight + 0.01f;
+            serializedMole.FindProperty("_moleModel").objectReferenceValue = model;
+            serializedMole.FindProperty("_bombModel").objectReferenceValue = bomb;
             serializedMole.ApplyModifiedPropertiesWithoutUndo();
+
+            // 처음엔 두더지 모습. 폭탄 모델은 Show(isBomb: true)일 때만 켜짐
+            bomb.SetActive(false);
 
             PrefabUtility.SaveAsPrefabAsset(root, MOLE_PREFAB_PATH);
         }
@@ -98,6 +110,29 @@ public static class MolePrefabBuilder
         {
             Object.DestroyImmediate(root);
         }
+    }
+
+    // 폭탄 모델을 두더지와 같은 Body 아래에 두고, 바닥과 가운데를 두더지에 맞춤
+    // 재질은 FBX에 연결된 Ball Pack 원본 머티리얼을 그대로 씀(URP 변환은 Imports 안에서 함)
+    private static GameObject BuildBombModel(GameObject bombModel, Transform body, Bounds moleBounds)
+    {
+        GameObject bomb = (GameObject)PrefabUtility.InstantiatePrefab(bombModel, body);
+        bomb.name = "BombModel";
+
+        // 심지 때문에 세로가 더 길어서, 가로 폭을 공 지름으로 보고 줄임
+        // FBX 루트에 원래 붙어 있는 크기를 지우지 않게 곱해서 줄임
+        Bounds originalBounds = GetBounds(bomb);
+        float width = Mathf.Max(originalBounds.size.x, originalBounds.size.z);
+        bomb.transform.localScale *= BOMB_DIAMETER / width;
+
+        Bounds scaledBounds = GetBounds(bomb);
+        Vector3 offset = new Vector3(
+            moleBounds.center.x - scaledBounds.center.x,
+            moleBounds.min.y - scaledBounds.min.y,
+            moleBounds.center.z - scaledBounds.center.z);
+        bomb.transform.position += offset;
+
+        return bomb;
     }
 
     private static void BuildHammerPrefab(GameObject hammerModel)
