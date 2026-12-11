@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
-/// Smack'em Mole·Amusement Mallet 모델로 두더지·망치 프리팹을 만든다. 망치는 그립으로 집는다.
+/// Smack'em Mole·Amusement Mallet 모델로 두더지·망치 프리팹과, 두더지 9마리를 놓은 판 프리팹을 만든다.
+/// 망치는 그립으로 집는다.
 /// 씬은 만들거나 건드리지 않는다. 씬 배치는 사용자가 직접 한다.
 /// 메뉴: Tools > Whack > Build Mole Hit Prefabs
 /// </summary>
@@ -16,6 +17,7 @@ public static class MolePrefabBuilder
     private const string PREFAB_FOLDER = "Assets/Prefabs";
     private const string MOLE_PREFAB_PATH = PREFAB_FOLDER + "/PFB_Mole.prefab";
     private const string HAMMER_PREFAB_PATH = PREFAB_FOLDER + "/PFB_Hammer.prefab";
+    private const string BOARD_PREFAB_PATH = PREFAB_FOLDER + "/PFB_MoleBoard.prefab";
 
     private const float MOLE_HEIGHT = 0.18f;        // 두더지 키(m)
     private const float HAMMER_LENGTH = 0.45f;      // 망치 길이(m)
@@ -23,6 +25,10 @@ public static class MolePrefabBuilder
     private const float HEAD_RATIO = 0.34f;         // 망치 전체 길이 중 머리가 차지하는 비율 (모델에서 잰 값)
     private const float HEAD_COLLIDER_SCALE = 1.2f; // 빠른 스윙도 잡히게 머리보다 조금 크게
     private const float MOLE_MODEL_YAW = 180f;      // 모델 정면이 플레이어(-Z) 쪽을 보게 돌림
+    private const int BOARD_GRID_SIZE = 3;          // 구멍 3×3 (기획서 3절)
+    private const float HOLE_SPACING = 0.3f;        // 구멍 사이 간격(m)
+    private const float BOARD_MARGIN = 0.05f;       // 바깥 구멍과 판 가장자리 사이 여유(m)
+    private const float BOARD_THICKNESS = 0.25f;    // 숨은 두더지(약 0.19m 아래)가 판 안에 완전히 가려지는 두께(m)
 
     [MenuItem("Tools/Whack/Build Mole Hit Prefabs")]
     public static void Build()
@@ -41,8 +47,10 @@ public static class MolePrefabBuilder
 
         BuildMolePrefab(moleModel, moundModel);
         BuildHammerPrefab(hammerModel);
+        // 판은 방금 저장한 PFB_Mole을 구멍마다 넣으므로 두더지 프리팹 다음에 만듦
+        BuildBoardPrefab();
 
-        Debug.Log("MolePrefabBuilder : 프리팹 2개를 만들었습니다. 씬에 둔 프리팹은 자동으로 갱신됩니다");
+        Debug.Log("MolePrefabBuilder : 프리팹 3개를 만들었습니다. 씬에 둔 프리팹은 자동으로 갱신됩니다");
     }
 
     private static void BuildMolePrefab(GameObject moleModel, GameObject moundModel)
@@ -82,7 +90,6 @@ public static class MolePrefabBuilder
             SerializedObject serializedMole = new SerializedObject(mole);
             // 두더지 꼭대기가 흙더미 아래로 완전히 숨을 만큼 내려감
             serializedMole.FindProperty("_riseHeight").floatValue = moleBounds.max.y + 0.01f;
-            serializedMole.FindProperty("_isTestLoopEnabled").boolValue = true;
             serializedMole.ApplyModifiedPropertiesWithoutUndo();
 
             PrefabUtility.SaveAsPrefabAsset(root, MOLE_PREFAB_PATH);
@@ -163,6 +170,57 @@ public static class MolePrefabBuilder
             grab.throwOnDetach = true;
 
             PrefabUtility.SaveAsPrefabAsset(root, HAMMER_PREFAB_PATH);
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    private static void BuildBoardPrefab()
+    {
+        GameObject molePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(MOLE_PREFAB_PATH);
+
+        // 임시 오브젝트는 열린 씬에 생기므로, 중간에 오류가 나도 반드시 지움
+        GameObject root = new GameObject("PFB_MoleBoard");
+        try
+        {
+            // 판 윗면이 루트 원점(y = 0)에 오게 둠. 숨은 두더지는 판 안에 들어가 보이지 않음
+            float boardSize = HOLE_SPACING * BOARD_GRID_SIZE + BOARD_MARGIN * 2f;
+            GameObject board = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            board.name = "Board";
+            board.transform.SetParent(root.transform, false);
+            board.transform.localPosition = new Vector3(0f, -BOARD_THICKNESS * 0.5f, 0f);
+            board.transform.localScale = new Vector3(boardSize, BOARD_THICKNESS, boardSize);
+
+            // 구멍마다 PFB_Mole을 프리팹 연결 그대로 넣음. PFB_Mole을 고치면 판에도 반영됨
+            Mole[] moles = new Mole[BOARD_GRID_SIZE * BOARD_GRID_SIZE];
+            float center = (BOARD_GRID_SIZE - 1) * 0.5f;
+            for (int row = 0; row < BOARD_GRID_SIZE; row++)
+            {
+                for (int column = 0; column < BOARD_GRID_SIZE; column++)
+                {
+                    int index = row * BOARD_GRID_SIZE + column;
+                    GameObject hole = (GameObject)PrefabUtility.InstantiatePrefab(molePrefab, root.transform);
+                    hole.name = $"Hole_{index + 1}";
+                    // 1번이 플레이어 기준 가장 먼 줄 왼쪽. 플레이어는 -Z 쪽에 섬
+                    hole.transform.localPosition = new Vector3(
+                        (column - center) * HOLE_SPACING, 0f, (center - row) * HOLE_SPACING);
+                    moles[index] = hole.GetComponentInChildren<Mole>();
+                }
+            }
+
+            MoleSpawner spawner = root.AddComponent<MoleSpawner>();
+            SerializedObject serializedSpawner = new SerializedObject(spawner);
+            SerializedProperty moleArray = serializedSpawner.FindProperty("_moles");
+            moleArray.arraySize = moles.Length;
+            for (int i = 0; i < moles.Length; i++)
+            {
+                moleArray.GetArrayElementAtIndex(i).objectReferenceValue = moles[i];
+            }
+            serializedSpawner.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, BOARD_PREFAB_PATH);
         }
         finally
         {

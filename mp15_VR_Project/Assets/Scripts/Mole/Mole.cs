@@ -3,6 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// 구멍에서 올라왔다 내려가는 두더지. 망치(Hammer 태그)에 맞으면 GameManager에 점수를 한 번만 알린다.
+/// 언제 올라올지와 두더지·폭탄 여부는 MoleSpawner가 Show로 정한다.
 /// 콜라이더, kinematic Rigidbody와 같은 오브젝트에 붙인다.
 /// </summary>
 [RequireComponent(typeof(Collider))]
@@ -10,22 +11,15 @@ public class Mole : MonoBehaviour
 {
     public const string HAMMER_TAG = "Hammer";
 
-    [Header("종류")]
-    [SerializeField] private bool _isBomb = false;
-
     [Header("움직임")]
     [SerializeField] private float _riseHeight = 0.2f;      // 숨었을 때 얼마나 아래로 내려가 있는지(m)
     [SerializeField] private float _riseTime = 0.15f;
-    [SerializeField] private float _upTime = 1.5f;          // 올라와서 버티는 시간
     [SerializeField] private float _sinkTime = 0.2f;
     [SerializeField] private float _hitSinkTime = 0.08f;    // 맞았을 때는 더 빨리 숨음
     [SerializeField] private float _hitSquash = 0.6f;       // 맞았을 때 세로로 눌리는 비율
 
-    [Header("테스트")]
-    [SerializeField] private bool _isTestLoopEnabled = false;
-    [SerializeField] private float _testInterval = 1f;
-
     private EState _state = EState.Hidden;
+    private bool _isBomb;
     private Vector3 _shownPosition;
     private Vector3 _hiddenPosition;
     private Vector3 _baseScale;
@@ -54,14 +48,6 @@ public class Mole : MonoBehaviour
         Hide();
     }
 
-    private void OnEnable()
-    {
-        if (_isTestLoopEnabled)
-        {
-            StartCoroutine(TestLoop());
-        }
-    }
-
     private void OnDisable()
     {
         // 꺼졌다 켜져도 숨은 상태에서 다시 시작
@@ -85,34 +71,23 @@ public class Mole : MonoBehaviour
     }
 
     /// <summary>
-    /// 구멍에서 올라온다. 이미 나와 있으면 무시한다.
+    /// 두더지 또는 폭탄으로 올라와서 upTime초 버틴 뒤 내려간다. 이미 나와 있으면 무시한다.
     /// </summary>
-    public void PopUp()
+    public void Show(bool isBomb, float upTime)
     {
         if (_state != EState.Hidden)
         {
             return;
         }
 
-        StartMove(PopUpRoutine());
+        _isBomb = isBomb;
+        StartMove(ShowRoutine(upTime));
     }
 
-    private void Hit()
-    {
-        int points = 0;
-        if (GameManager.Instance != null)
-        {
-            points = GameManager.Instance.RegisterHit(_isBomb);
-        }
-
-        // TODO(seung611): 스포너 단계에서 타격 확인이 끝나면 로그 삭제
-        Debug.Log($"Mole : {name} {(_isBomb ? "폭탄" : "두더지")} 맞음, 점수 변화 {points}");
-
-        transform.localScale = new Vector3(_baseScale.x, _baseScale.y * _hitSquash, _baseScale.z);
-        StartMove(SinkRoutine(_hitSinkTime));
-    }
-
-    private void Hide()
+    /// <summary>
+    /// 움직이던 중이어도 바로 숨은 상태로 되돌린다. 게임이 끝났을 때 스포너가 호출한다.
+    /// </summary>
+    public void Hide()
     {
         if (_moveRoutine != null)
         {
@@ -126,6 +101,17 @@ public class Mole : MonoBehaviour
         _state = EState.Hidden;
     }
 
+    private void Hit()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegisterHit(_isBomb);
+        }
+
+        transform.localScale = new Vector3(_baseScale.x, _baseScale.y * _hitSquash, _baseScale.z);
+        StartMove(SinkRoutine(_hitSinkTime));
+    }
+
     private void StartMove(IEnumerator routine)
     {
         if (_moveRoutine != null)
@@ -135,14 +121,14 @@ public class Mole : MonoBehaviour
         _moveRoutine = StartCoroutine(routine);
     }
 
-    private IEnumerator PopUpRoutine()
+    private IEnumerator ShowRoutine(float upTime)
     {
         _state = EState.Rising;
         _collider.enabled = true;
         yield return MoveTo(_shownPosition, _riseTime);
 
         _state = EState.Up;
-        yield return new WaitForSeconds(_upTime);
+        yield return new WaitForSeconds(upTime);
 
         yield return SinkRoutine(_sinkTime);
     }
@@ -170,16 +156,5 @@ public class Mole : MonoBehaviour
             yield return null;
         }
         transform.localPosition = target;
-    }
-
-    // 스포너가 생기기 전까지 혼자 올라와서 타격을 시험해 볼 수 있게 함
-    // TODO(seung611): 스포너 단계에서 게임 플레이 중에는 쉬도록 수정
-    private IEnumerator TestLoop()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(_testInterval);
-            PopUp();
-        }
     }
 }

@@ -130,15 +130,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c1d6e3c51296343a83dd8476b1fb15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mole
-  _isBomb: 0
   _riseHeight: 0.16273506
   _riseTime: 0.15
-  _upTime: 1.5
   _sinkTime: 0.2
   _hitSinkTime: 0.08
   _hitSquash: 0.6
-  _isTestLoopEnabled: 1
-  _testInterval: 1
 --- !u!1001 &9892625792383898
 PrefabInstance:
   m_ObjectHideFlags: 0
