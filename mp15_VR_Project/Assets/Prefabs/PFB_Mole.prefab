@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5532001972385909005}
   - component: {fileID: 5978814380222575695}
+  - component: {fileID: 1923124999329060796}
   m_Layer: 0
   m_Name: PFB_Mole
   m_TagString: Untagged
@@ -398,3 +399,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a150e710aea7ed3449babfcafc3186a9, type: 3}
   m_PrefabInstance: {fileID: 7729025384983158860}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1923124999329060796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5252583243100216088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2664c9e939df4188850054bb10055a74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitSound
+  _mole: {fileID: 6205021761545114718}
+  _popVolume: 0.8
+  _boomVolume: 1
+  _pitchRange: 0.1
