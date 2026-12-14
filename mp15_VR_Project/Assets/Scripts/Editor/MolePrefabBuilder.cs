@@ -228,6 +228,12 @@ public static class MolePrefabBuilder
             // 레이로 멀리서 잡아도 망치가 손으로 날아와 붙게 함 (기본값은 잡은 거리에 떠 있음)
             grab.farAttachMode = InteractableFarAttachMode.Near;
 
+            // 손이 닿을 때·트리거·타격 때 진동과 색 반짝 (Hover·Activate 이벤트)
+            HitFeedback feedback = root.AddComponent<HitFeedback>();
+            SerializedObject serializedFeedback = new SerializedObject(feedback);
+            serializedFeedback.FindProperty("_model").objectReferenceValue = model.transform;
+            serializedFeedback.ApplyModifiedPropertiesWithoutUndo();
+
             PrefabUtility.SaveAsPrefabAsset(root, HAMMER_PREFAB_PATH);
         }
         finally
