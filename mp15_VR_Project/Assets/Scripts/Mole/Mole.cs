@@ -71,7 +71,7 @@ public class Mole : MonoBehaviour
             return;
         }
 
-        Hit();
+        Hit(other);
     }
 
     /// <summary>
@@ -106,11 +106,18 @@ public class Mole : MonoBehaviour
         _state = EState.Hidden;
     }
 
-    private void Hit()
+    private void Hit(Collider hammerHead)
     {
         if (GameManager.Instance != null)
         {
             GameManager.Instance.RegisterHit(_isBomb);
+        }
+
+        // 친 망치의 쥔 손 컨트롤러를 진동시킴. 망치 머리 콜라이더는 망치 루트의 자식이라 부모에서 찾음
+        HitFeedback feedback = hammerHead.GetComponentInParent<HitFeedback>();
+        if (feedback != null)
+        {
+            feedback.PlayHit(_isBomb);
         }
 
         transform.localScale = new Vector3(_baseScale.x, _baseScale.y * _hitSquash, _baseScale.z);
