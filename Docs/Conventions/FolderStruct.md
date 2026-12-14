@@ -15,7 +15,7 @@ Assets
 ├── Scripts
 │   ├── Core                    // GameManager, EGameState처럼 게임 전체를 관리하는 스크립트
 │   ├── Mole                    // 두더지, 구멍, 스포너
-│   ├── Hammer                  // 망치 타격 피드백 (진동·소리)
+│   ├── Hammer                  // 망치 거치대, 타격 피드백 (진동·소리)
 │   ├── UI                      // HUD, 점수 팝업
 │   └── Editor                  // 에디터 도구 (씬 생성 등)
 ├── Prefabs                     // PFB_Hole, PFB_Hammer처럼 게임 프리팹은 바로 아래에
