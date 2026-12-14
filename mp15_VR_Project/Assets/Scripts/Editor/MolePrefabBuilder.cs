@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Attachment;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
@@ -29,13 +30,14 @@ public static class MolePrefabBuilder
 
     private const float MOLE_HEIGHT = 0.4f;         // 두더지 키(m). 레퍼런스처럼 구멍을 거의 채우게
     private const float BOMB_DIAMETER = 0.3f;       // 폭탄 공 지름(m). 두더지 콜라이더 안에 들어가게 조금 작게
-    private const float HAMMER_LENGTH = 1.1f;       // 망치 길이(m). 선 채로 손을 뻗어 맨 뒷줄 구멍까지 닿는 길이
+    private const float HAMMER_LENGTH = 0.9f;       // 망치 길이(m). 선 채로 손을 뻗어 맨 뒷줄 구멍까지 닿는 길이
+    public const float HAMMER_GRIP_ANGLE = 90f;     // 쥘 때 망치를 세우는 각도(도). 손잡이가 주먹 위로 서고 머리 치는 면이 앞을 봄. 거치대 빌더도 씀
     private const float HAMMER_GRIP_OFFSET = 0.06f; // 손잡이 끝에서 이만큼 위를 쥠
     private const float HEAD_RATIO = 0.34f;         // 망치 전체 길이 중 머리가 차지하는 비율 (모델에서 잰 값)
     private const float HEAD_COLLIDER_SCALE = 1.2f; // 빠른 스윙도 잡히게 머리보다 조금 크게
     private const float MOLE_MODEL_YAW = 180f;      // 모델 정면이 플레이어(-Z) 쪽을 보게 돌림
     private const int BOARD_GRID_SIZE = 3;          // 구멍 3×3 (기획서 3절)
-    private const float HOLE_SPACING = 0.6f;        // 구멍 사이 간격(m)
+    private const float HOLE_SPACING = 0.45f;       // 구멍 사이 간격(m)
     private const float YARD_SIZE = 3f;             // 바깥 잔디 가로·세로(m)
     private const float DIRT_MARGIN = 0.35f;        // 바깥 구멍 중심과 흙 바닥 가장자리 사이(m)
     private const float DIRT_THICKNESS = 0.02f;     // 흙 바닥 두께(m). 잔디 위로 살짝 올라옴
@@ -208,9 +210,11 @@ public static class MolePrefabBuilder
             handle.height = hammerBounds.size.z - headLength;
             handle.center = new Vector3(0f, 0f, hammerBounds.min.z + handle.height * 0.5f);
 
-            // 잡았을 때 손이 루트 원점(손잡이 아래쪽)을 쥐고 망치 머리가 앞을 보게 함
+            // 잡았을 때 손이 루트 원점(손잡이 아래쪽)을 쥐고, 망치가 진짜 망치처럼 주먹 위로 서게 함
+            // 손은 GripPoint에 맞춰지므로 GripPoint를 앞으로 눕힌 만큼 망치는 손 기준으로 위로 섬
             GameObject grip = new GameObject("GripPoint");
             grip.transform.SetParent(root.transform, false);
+            grip.transform.localRotation = Quaternion.Euler(HAMMER_GRIP_ANGLE, 0f, 0f);
 
             Rigidbody rigidbody = root.AddComponent<Rigidbody>();
             rigidbody.mass = 0.5f;
@@ -221,6 +225,8 @@ public static class MolePrefabBuilder
             grab.movementType = XRBaseInteractable.MovementType.Kinematic;
             grab.attachTransform = grip.transform;
             grab.throwOnDetach = true;
+            // 레이로 멀리서 잡아도 망치가 손으로 날아와 붙게 함 (기본값은 잡은 거리에 떠 있음)
+            grab.farAttachMode = InteractableFarAttachMode.Near;
 
             PrefabUtility.SaveAsPrefabAsset(root, HAMMER_PREFAB_PATH);
         }

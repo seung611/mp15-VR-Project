@@ -16,7 +16,7 @@ public static class HammerStandPrefabBuilder
     private const string WOOD_MATERIAL_PATH = "Assets/Materials/MAT_Wood.mat";
 
     private const float GRIP_HEIGHT = 0.9f;         // 놓인 망치 쥐는 곳 높이(m). 허리 높이 (기획서 6절)
-    private const float TABLE_LENGTH = 1.3f;        // 탁자 길이(m). 망치 길이 1.1m에 여유
+    private const float TABLE_LENGTH = 1.3f;        // 탁자 길이(m). 망치 길이에 여유
     private const float TABLE_DEPTH = 0.45f;        // 탁자 폭(m)
     private const float TABLE_TOP_THICKNESS = 0.04f;    // 상판 두께(m)
     private const float TABLE_LEG_SIZE = 0.06f;     // 다리 굵기(m)
@@ -76,7 +76,8 @@ public static class HammerStandPrefabBuilder
 
             GameObject attach = new GameObject("AttachPoint");
             attach.transform.SetParent(socketObject.transform, false);
-            attach.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            // 망치 GripPoint를 돌린 만큼 같이 돌려서, 거치대에서는 망치가 세워지지 않고 수평으로 눕게 함
+            attach.transform.localRotation = Quaternion.Euler(MolePrefabBuilder.HAMMER_GRIP_ANGLE, 90f, 0f);
 
             // 손잡이 쪽을 덮는 Trigger. 손으로 손잡이를 여기 가져와 놓으면 꽂힘
             // 손잡이는 쥐는 곳에서 머리 쪽(+X)으로 뻗으므로, 쥐는 곳 조금 뒤(-X)부터 +X로 덮음
