@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5532001972385909005}
+  - component: {fileID: 5978814380222575695}
   m_Layer: 0
   m_Name: PFB_Mole
   m_TagString: Untagged
@@ -33,6 +34,29 @@ Transform:
   - {fileID: 2525183095584496939}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5978814380222575695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5252583243100216088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ce8af6522d34084af9be47dc233ad66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitEffect
+  _mole: {fileID: 6205021761545114718}
+  _effectHeight: 0.25
+  _popupFontSize: 2.5
+  _popupRise: 0.3
+  _popupTime: 0.7
+  _moleTextColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+  _bombTextColor: {r: 1, g: 0.25, b: 0.2, a: 1}
+  _starCount: 14
+  _starColor: {r: 1, g: 0.9, b: 0.3, a: 1}
+  _blastCount: 40
+  _blastColor: {r: 1, g: 0.45, b: 0.1, a: 1}
 --- !u!1 &7943008741441305203
 GameObject:
   m_ObjectHideFlags: 0
