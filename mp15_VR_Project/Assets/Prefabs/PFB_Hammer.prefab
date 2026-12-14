@@ -51,8 +51,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.18406318, y: 0.30278444, z: 0.18360002}
-  m_Center: {x: -0.000000037252903, y: 0, z: 0.31350005}
+  m_Size: {x: 0.44993222, y: 0.7401398, z: 0.44880015}
+  m_Center: {x: -0.00000008940697, y: 0, z: 0.8530003}
 --- !u!1 &2120478448447526795
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,8 +110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.15338598, y: 0.25232035, z: 0.15300001}
-  m_Center: {x: -0.000000037252903, y: 0, z: 0.31350005}
+  m_Size: {x: 0.3749435, y: 0.61678314, z: 0.3740001}
+  m_Center: {x: -0.00000008940697, y: 0, z: 0.8530003}
 --- !u!136 &5366055194437147671
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -131,10 +131,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.018
-  m_Height: 0.297
+  m_Radius: 0.044
+  m_Height: 0.7260002
   m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0.08850002}
+  m_Center: {x: 0, y: 0, z: 0.30300015}
 --- !u!54 &104076198093174058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -332,15 +332,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3349135
+      value: 3.263122
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3349135
+      value: 3.263122
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalScale.z
-      value: 20.347256
+      value: 49.73774
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalPosition.x
