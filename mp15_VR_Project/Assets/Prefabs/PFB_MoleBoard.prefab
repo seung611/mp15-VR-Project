@@ -2830,7 +2830,7 @@ Transform:
   - {fileID: 2253258390357705903}
   - {fileID: 6422484738252757672}
   - {fileID: 7414182808387226677}
-  - {fileID: 5929668808771361670}
+  - {fileID: 2930986788263311888}
   - {fileID: 5465495566711088594}
   - {fileID: 5808684606931224739}
   - {fileID: 7344520881038742831}
@@ -2855,7 +2855,7 @@ MonoBehaviour:
   - {fileID: 404227203964148220}
   - {fileID: 4897677540774758395}
   - {fileID: 8952386307609268582}
-  - {fileID: 5229627273524692693}
+  - {fileID: 3636024365015476035}
   - {fileID: 5836774329029556353}
   - {fileID: 5351863839989159408}
   - {fileID: 9166459963217102972}
@@ -2877,6 +2877,26 @@ MonoBehaviour:
     _bombChance: 0.15
   _minSpawnGap: 0.3
   _maxSpawnGap: 0.6
+--- !u!114 &1638989426382368694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8882036789776161566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aab0da1fad14e308cbf1c82ff47097a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FeverLight
+  _color: {r: 1, g: 0.78, b: 0.2, a: 1}
+  _lightCount: 4
+  _center: {x: 0, y: 0.8, z: -0.45}
+  _radius: 1
+  _range: 2.5
+  _minIntensity: 1.5
+  _maxIntensity: 3
+  _pulseSpeed: 3
 --- !u!1001 &512505705398004959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3580,7 +3600,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64b37c23106812249925d519d18c4455, type: 3}
---- !u!114 &5229627273524692693 stripped
+--- !u!4 &2930986788263311888 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
+  m_PrefabInstance: {fileID: 7235431441429869341}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3636024365015476035 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6205021761545114718, guid: 64b37c23106812249925d519d18c4455, type: 3}
   m_PrefabInstance: {fileID: 7235431441429869341}
@@ -3591,28 +3616,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c1d6e3c51296343a83dd8476b1fb15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mole
---- !u!4 &5929668808771361670 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
-  m_PrefabInstance: {fileID: 7235431441429869341}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1638989426382368694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8882036789776161566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5aab0da1fad14e308cbf1c82ff47097a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FeverLight
-  _color: {r: 1, g: 0.78, b: 0.2, a: 1}
-  _lightCount: 4
-  _center: {x: 0, y: 0.8, z: -0.45}
-  _radius: 1
-  _range: 2.5
-  _minIntensity: 1.5
-  _maxIntensity: 3
-  _pulseSpeed: 4
