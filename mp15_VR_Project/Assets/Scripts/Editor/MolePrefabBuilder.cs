@@ -121,6 +121,12 @@ public static class MolePrefabBuilder
             serializedMole.FindProperty("_bombModel").objectReferenceValue = bomb;
             serializedMole.ApplyModifiedPropertiesWithoutUndo();
 
+            // 맞았을 때 구멍 위 연출. 움직이지 않는 루트에 붙여 두더지가 내려가도 제자리에서 터짐
+            HitEffect hitEffect = root.AddComponent<HitEffect>();
+            SerializedObject serializedEffect = new SerializedObject(hitEffect);
+            serializedEffect.FindProperty("_mole").objectReferenceValue = mole;
+            serializedEffect.ApplyModifiedPropertiesWithoutUndo();
+
             // 처음엔 두더지 모습. 폭탄 모델은 Show(isBomb: true)일 때만 켜짐
             bomb.SetActive(false);
 
