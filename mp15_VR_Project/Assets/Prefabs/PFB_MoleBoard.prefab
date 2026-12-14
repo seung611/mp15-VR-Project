@@ -2800,6 +2800,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9055042242147120652}
   - component: {fileID: 7844261908617874379}
+  - component: {fileID: 1638989426382368694}
   m_Layer: 0
   m_Name: PFB_MoleBoard
   m_TagString: Untagged
@@ -3595,3 +3596,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5532001972385909005, guid: 64b37c23106812249925d519d18c4455, type: 3}
   m_PrefabInstance: {fileID: 7235431441429869341}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1638989426382368694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8882036789776161566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aab0da1fad14e308cbf1c82ff47097a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FeverLight
+  _color: {r: 1, g: 0.78, b: 0.2, a: 1}
+  _lightCount: 4
+  _center: {x: 0, y: 0.8, z: -0.45}
+  _radius: 1
+  _range: 2.5
+  _minIntensity: 1.5
+  _maxIntensity: 3
+  _pulseSpeed: 4
