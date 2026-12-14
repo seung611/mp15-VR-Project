@@ -51,8 +51,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.44993222, y: 0.7401398, z: 0.44880015}
-  m_Center: {x: -0.00000008940697, y: 0, z: 0.8530003}
+  m_Size: {x: 0.36812636, y: 0.6055689, z: 0.36720005}
+  m_Center: {x: -0.000000074505806, y: 0, z: 0.6870001}
 --- !u!1 &2120478448447526795
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,8 +110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3749435, y: 0.61678314, z: 0.3740001}
-  m_Center: {x: -0.00000008940697, y: 0, z: 0.8530003}
+  m_Size: {x: 0.30677196, y: 0.5046407, z: 0.30600002}
+  m_Center: {x: -0.000000074505806, y: 0, z: 0.6870001}
 --- !u!136 &5366055194437147671
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -131,10 +131,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.044
-  m_Height: 0.7260002
+  m_Radius: 0.036
+  m_Height: 0.594
   m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0.30300015}
+  m_Center: {x: 0, y: 0, z: 0.23700005}
 --- !u!54 &104076198093174058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -286,7 +286,7 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
-  m_FarAttachMode: 0
+  m_FarAttachMode: 1
   m_LimitLinearVelocity: 0
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
@@ -315,7 +315,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2803253406357635964}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -332,15 +332,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.263122
+      value: 2.669827
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.263122
+      value: 2.669827
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalScale.z
-      value: 49.73774
+      value: 40.69451
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 09af4c775f6e985468a523844bdcb690, type: 3}
       propertyPath: m_LocalPosition.x
