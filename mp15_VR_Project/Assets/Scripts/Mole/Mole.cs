@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -32,6 +33,8 @@ public class Mole : MonoBehaviour
 
     public bool IsBomb => _isBomb;
     public bool IsHidden => _state == EState.Hidden;
+
+    public event Action<bool, int> OnHit;   // (폭탄인지, 실제로 바뀐 점수). 구멍 위 연출이 받음
 
     private enum EState
     {
@@ -108,9 +111,10 @@ public class Mole : MonoBehaviour
 
     private void Hit(Collider hammerHead)
     {
+        int scoreDelta = 0;
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.RegisterHit(_isBomb);
+            scoreDelta = GameManager.Instance.RegisterHit(_isBomb);
         }
 
         // 친 망치의 쥔 손 컨트롤러를 진동시킴. 망치 머리 콜라이더는 망치 루트의 자식이라 부모에서 찾음
@@ -119,6 +123,9 @@ public class Mole : MonoBehaviour
         {
             feedback.PlayHit(_isBomb);
         }
+
+        // 글자·파티클 같은 구멍 위 연출은 이 이벤트를 받아서 함
+        OnHit?.Invoke(_isBomb, scoreDelta);
 
         transform.localScale = new Vector3(_baseScale.x, _baseScale.y * _hitSquash, _baseScale.z);
         StartMove(SinkRoutine(_hitSinkTime));
