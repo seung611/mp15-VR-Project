@@ -49,6 +49,7 @@ public static class MolePrefabBuilder
     private const float GROUND_COLLIDER_THICKNESS = 0.1f;   // 놓친 망치가 떨어지지 않게 받치는 바닥 두께(m)
     private const float PLAYER_STAND_Z = -1.2f;     // 플레이어가 서는 곳(마당 중심 기준 앞쪽). 텔레포트 앵커 위치
     private const float FRONT_ROW_GAP = 0.3f;       // 서는 곳과 앞줄 구멍 사이 거리(m)
+    private const float FEVER_LIGHT_HEIGHT = 0.8f;   // 피버 조명 높이(m). 흙 바닥과 두더지를 위에서 비춤
 
     [MenuItem("Tools/Whack/Build Mole Hit Prefabs")]
     public static void Build()
@@ -292,6 +293,12 @@ public static class MolePrefabBuilder
                 moleArray.GetArrayElementAtIndex(i).objectReferenceValue = moles[i];
             }
             serializedSpawner.ApplyModifiedPropertiesWithoutUndo();
+
+            // 피버 때 켜지는 금색 조명. 구멍 격자 가운데를 둘러싸게 둠
+            FeverLight feverLight = root.AddComponent<FeverLight>();
+            SerializedObject serializedFever = new SerializedObject(feverLight);
+            serializedFever.FindProperty("_center").vector3Value = new Vector3(0f, FEVER_LIGHT_HEIGHT, gridCenterZ);
+            serializedFever.ApplyModifiedPropertiesWithoutUndo();
 
             // 씬에서 텔레포트 앵커를 놓을 자리 표시(빈 오브젝트). 앵커 자체는 씬에서 사용자가 둠
             GameObject standPoint = new GameObject("PlayerStandPoint");
