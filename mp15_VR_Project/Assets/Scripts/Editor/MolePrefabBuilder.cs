@@ -128,6 +128,12 @@ public static class MolePrefabBuilder
             serializedEffect.FindProperty("_mole").objectReferenceValue = mole;
             serializedEffect.ApplyModifiedPropertiesWithoutUndo();
 
+            // 맞았을 때 소리. 소리 파일 없이 코드로 만든 파형을 씀
+            HitSound hitSound = root.AddComponent<HitSound>();
+            SerializedObject serializedSound = new SerializedObject(hitSound);
+            serializedSound.FindProperty("_mole").objectReferenceValue = mole;
+            serializedSound.ApplyModifiedPropertiesWithoutUndo();
+
             // 처음엔 두더지 모습. 폭탄 모델은 Show(isBomb: true)일 때만 켜짐
             bomb.SetActive(false);
 
