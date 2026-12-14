@@ -362,6 +362,7 @@ GameObject:
   - component: {fileID: 8820843779967396596}
   - component: {fileID: 7520243298910949440}
   - component: {fileID: 986505418459951675}
+  - component: {fileID: 5027016159162374129}
   m_Layer: 0
   m_Name: PFB_HUD
   m_TagString: Untagged
@@ -917,3 +918,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5027016159162374129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419206457868012712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961b4525edd646fda77e1c6bd5ffeb93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenFlash
+  _flashColor: {r: 1, g: 0, b: 0, a: 0.35}
+  _flashTime: 0.35
+  _distance: 0.15
+  _size: 1
