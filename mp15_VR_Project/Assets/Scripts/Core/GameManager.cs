@@ -36,6 +36,7 @@ public class GameManager : Singleton<GameManager>
     public event Action<int> OnScoreChanged;
     public event Action<int> OnCountdownTick;   // 3, 2, 1, 0(=시작)
     public event Action OnFeverStarted;
+    public event Action<bool, int> OnHitRegistered; // (폭탄인지, 실제로 바뀐 점수). 폭탄 화면 깜빡임 등이 받음
 
     private void Awake()
     {
@@ -124,10 +125,12 @@ public class GameManager : Singleton<GameManager>
 
         int scoreBefore = Score;
         Score = Mathf.Max(0, Score + delta);   // 0점 아래로 내려가지 않음
+        int scoreDelta = Score - scoreBefore;
 
         Debug.Log($"GameManager : {(isBomb ? "폭탄" : "두더지")} 맞음, 점수 {scoreBefore} → {Score}");
         OnScoreChanged?.Invoke(Score);
-        return Score - scoreBefore;
+        OnHitRegistered?.Invoke(isBomb, scoreDelta);
+        return scoreDelta;
     }
 
     private IEnumerator CountdownRoutine()

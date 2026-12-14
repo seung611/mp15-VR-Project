@@ -81,6 +81,9 @@ public static class HUDPrefabBuilder
             serializedHud.FindProperty("_feverDisplay").objectReferenceValue = feverText.gameObject;
             serializedHud.ApplyModifiedPropertiesWithoutUndo();
 
+            // 폭탄을 맞히면 눈앞이 빨갛게 깜빡임. 빨간 판은 플레이 중 카메라 앞에 코드로 만듦
+            root.AddComponent<ScreenFlash>();
+
             PrefabUtility.SaveAsPrefabAsset(root, HUD_PREFAB_PATH);
         }
         finally
