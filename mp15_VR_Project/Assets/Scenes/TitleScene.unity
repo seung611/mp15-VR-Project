@@ -450,14 +450,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6046877276844547037, guid: a5bfc1bc8929ca148a38309fcab04f93, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 7871326051814948435, guid: a5bfc1bc8929ca148a38309fcab04f93, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 8238677119664313642, guid: a5bfc1bc8929ca148a38309fcab04f93, type: 3}
       propertyPath: m_Name
       value: PFB_TitleMenu

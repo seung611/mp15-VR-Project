@@ -78,9 +78,9 @@ public class ResultPanel : MonoBehaviour
     {
         GameManager gameManager = GameManager.Instance;
 
-        _scoreText.text = $"SCORE {gameManager.Score}";
-        _molesText.text = $"MOLES {gameManager.MolesHit}";
-        _bombsText.text = $"BOMBS {gameManager.BombsHit}";
-        _bestScoreText.text = $"BEST {gameManager.BestScore}";
+        _scoreText.text = $"점수 {gameManager.Score}";
+        _molesText.text = $"두더지 {gameManager.MolesHit}";
+        _bombsText.text = $"폭탄 {gameManager.BombsHit}";
+        _bestScoreText.text = $"최고 기록 {gameManager.BestScore}";
     }
 }
