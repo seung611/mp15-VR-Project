@@ -44,7 +44,6 @@ public class TitleMenu : MonoBehaviour
         }
 
         _isLoading = true;
-        Debug.Log($"TitleMenu : 게임 씬 불러옴 - {GAME_SCENE_NAME}");
         SceneManager.LoadScene(GAME_SCENE_NAME);
     }
 

@@ -82,7 +82,6 @@ public class StartButton : MonoBehaviour
 
         // 카운트다운·플레이 중 중복 호출은 StartGame 안에서 막힘
         // 상태가 바뀌면 HandleStateChanged가 버튼을 숨김
-        Debug.Log("StartButton : 시작 버튼 눌림");
         gameManager.StartGame();
     }
 

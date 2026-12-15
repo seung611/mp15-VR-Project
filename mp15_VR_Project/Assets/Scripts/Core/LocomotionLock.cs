@@ -50,7 +50,5 @@ public class LocomotionLock : MonoBehaviour
 
             lockedObject.SetActive(canMove);
         }
-
-        Debug.Log($"LocomotionLock : 이동 {(canMove ? "켬" : "끔")} ({state})");
     }
 }

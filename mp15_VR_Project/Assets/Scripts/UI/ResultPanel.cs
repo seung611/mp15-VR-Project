@@ -69,7 +69,6 @@ public class ResultPanel : MonoBehaviour
         }
 
         // StartGame이 상태를 Countdown으로 바꾸면 HandleStateChanged가 결과 화면을 숨김
-        Debug.Log("ResultPanel : 다시 하기 눌림");
         gameManager.StartGame();
     }
 

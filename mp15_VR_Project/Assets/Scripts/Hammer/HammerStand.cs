@@ -40,13 +40,11 @@ public class HammerStand : MonoBehaviour
     {
         StopReturn();
         WatchHammer(args.interactableObject as XRGrabInteractable);
-        Debug.Log("HammerStand : 망치가 거치대에 꽂힘");
         OnHammerDockChanged?.Invoke(true);
     }
 
     private void HandleSocketSelectExited(SelectExitEventArgs args)
     {
-        Debug.Log("HammerStand : 망치를 거치대에서 꺼냄");
         OnHammerDockChanged?.Invoke(false);
     }
 
@@ -94,7 +92,6 @@ public class HammerStand : MonoBehaviour
         Transform socketAttach = _socket.GetAttachTransform(_hammer);
         _hammer.transform.SetPositionAndRotation(socketAttach.position, socketAttach.rotation);
 
-        Debug.Log("HammerStand : 놓친 망치를 거치대로 되돌림");
         _socket.interactionManager.SelectEnter((IXRSelectInteractor)_socket, (IXRSelectInteractable)_hammer);
     }
 

@@ -67,7 +67,6 @@ public class GameManager : Singleton<GameManager>
         if (!IsFever && TimeLeft <= _feverDuration)
         {
             IsFever = true;
-            Debug.Log("GameManager : 피버 시작");
             OnFeverStarted?.Invoke();
         }
 
@@ -127,7 +126,6 @@ public class GameManager : Singleton<GameManager>
         Score = Mathf.Max(0, Score + delta);   // 0점 아래로 내려가지 않음
         int scoreDelta = Score - scoreBefore;
 
-        Debug.Log($"GameManager : {(isBomb ? "폭탄" : "두더지")} 맞음, 점수 {scoreBefore} → {Score}");
         OnScoreChanged?.Invoke(Score);
         OnHitRegistered?.Invoke(isBomb, scoreDelta);
         return scoreDelta;
@@ -158,14 +156,12 @@ public class GameManager : Singleton<GameManager>
             PlayerPrefs.Save();
         }
 
-        Debug.Log($"GameManager : 게임 종료, 점수 {Score}, 최고 점수 {BestScore}");
         SetState(EGameState.GameOver);
     }
 
     private void SetState(EGameState nextState)
     {
         _state = nextState;
-        Debug.Log($"GameManager : 상태 {nextState}");
         OnStateChanged?.Invoke(nextState);
     }
 }
