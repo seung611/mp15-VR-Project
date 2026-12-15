@@ -147,6 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5643157502318566979}
   - component: {fileID: 3239218413530349348}
+  - component: {fileID: 474344475234471547}
   m_Layer: 0
   m_Name: PFB_Countdown
   m_TagString: Untagged
@@ -249,3 +250,16 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &474344475234471547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3350805411104331950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad41693de8b1312471e4da648e742ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSound
+  _volume: 0.5
