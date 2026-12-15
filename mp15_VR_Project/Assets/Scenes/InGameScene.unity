@@ -131,10 +131,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PFB_ResultPanel
       objectReference: {fileID: 0}
-    - target: {fileID: 2974573145797899980, guid: c71fba710d849a64bb20fa360c64f74c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7059741413675946550, guid: c71fba710d849a64bb20fa360c64f74c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -564,10 +560,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PFB_Countdown
       objectReference: {fileID: 0}
-    - target: {fileID: 3350805411104331950, guid: 0c0d3efd70b1fad48af57ca8c4090df6, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5643157502318566979, guid: 0c0d3efd70b1fad48af57ca8c4090df6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -785,7 +777,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1731189334200356855, guid: 9649e2c8965ffa14bb04aab4f1697bcc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.97
+      value: 1.054
       objectReference: {fileID: 0}
     - target: {fileID: 1731189334200356855, guid: 9649e2c8965ffa14bb04aab4f1697bcc, type: 3}
       propertyPath: m_LocalPosition.z
